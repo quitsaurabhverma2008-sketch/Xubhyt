@@ -1,5 +1,75 @@
 /* ===== CSS Variables & Reset ===== */
-:root {
+:root,
+[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #1e1e35;
+    --bg-input: #0f0f1a;
+    --border-color: #2a2a40;
+    --border-active: #ff0033;
+    --text-primary: #f0f0f5;
+    --text-secondary: #8888aa;
+    --text-muted: #555570;
+    --accent-red: #ff0033;
+    --accent-red-glow: rgba(255, 0, 51, 0.3);
+    --accent-blue: #4488ff;
+    --accent-green: #00cc66;
+    --accent-yellow: #ffaa00;
+    --accent-purple: #8855ff;
+    --accent-google-blue: #4285f4;
+    --accent-google-red: #ea4335;
+    --accent-google-yellow: #fbbc05;
+    --accent-google-green: #34a853;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 30px rgba(255, 0, 51, 0.15);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f5f5fa;
+    --bg-secondary: #eeeff5;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8f8ff;
+    --bg-input: #f0f0f5;
+    --border-color: #dddde8;
+    --border-active: #e6002e;
+    --text-primary: #1a1a2e;
+    --text-secondary: #555570;
+    --text-muted: #999aad;
+    --accent-red: #e6002e;
+    --accent-red-glow: rgba(230, 0, 46, 0.2);
+    --accent-blue: #3366dd;
+    --accent-green: #00b359;
+    --accent-yellow: #dd9900;
+    --accent-purple: #7744ee;
+    --accent-google-blue: #4285f4;
+    --accent-google-red: #ea4335;
+    --accent-google-yellow: #fbbc05;
+    --accent-google-green: #34a853;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    --shadow-glow: 0 0 30px rgba(230, 0, 46, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
     --bg-primary: #0a0a0f;
     --bg-secondary: #12121a;
     --bg-card: #1a1a2e;
@@ -1557,34 +1627,33 @@ body {
     display: none;
 }
 
-/* ===== YouTube Action Button (Like/Comment) ===== */
+/* ===== YouTube Action Button (Like/Comment) in Footer ===== */
 .btn-youtube-action {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: 4px;
+    padding: 4px 10px;
     background: rgba(255, 0, 0, 0.12);
     border: 1px solid rgba(255, 0, 0, 0.25);
-    border-radius: 6px;
+    border-radius: 5px;
     color: #ff4444;
     font-family: var(--font-main);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
     transition: all var(--transition-fast);
     white-space: nowrap;
     flex-shrink: 0;
-    margin-left: auto;
+    margin-left: 8px;
 }
 
 .btn-youtube-action:hover {
     background: rgba(255, 0, 0, 0.2);
     border-color: rgba(255, 0, 0, 0.4);
-    transform: scale(1.05);
 }
 
 .btn-youtube-action i {
-    font-size: 14px;
+    font-size: 12px;
 }
 
 /* ===== Account Label in Panel Header ===== */

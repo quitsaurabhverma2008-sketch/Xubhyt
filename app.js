@@ -238,6 +238,10 @@
         Chart.register(targetLinePlugin);
     }
 
+    function getCSSVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
     // ===== Chart =====
     function renderChart(days = 7) {
         const canvas = $('#watchTimeChart');
@@ -287,10 +291,10 @@
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: 'rgba(18, 18, 26, 0.95)',
-                        titleColor: '#f0f0f5',
-                        bodyColor: '#8888aa',
-                        borderColor: '#2a2a40',
+                        backgroundColor: getCSSVar('--bg-card') || 'rgba(26, 26, 46, 0.95)',
+                        titleColor: getCSSVar('--text-primary') || '#f0f0f5',
+                        bodyColor: getCSSVar('--text-secondary') || '#8888aa',
+                        borderColor: getCSSVar('--border-color') || '#2a2a40',
                         borderWidth: 1,
                         padding: 12,
                         cornerRadius: 8,
@@ -307,13 +311,13 @@
                 },
                 scales: {
                     x: {
-                        grid: { color: 'rgba(42, 42, 64, 0.3)', drawBorder: false },
-                        ticks: { color: '#8888aa', font: { size: 11 } },
+                        grid: { color: getCSSVar('--border-color') || 'rgba(42, 42, 64, 0.3)', drawBorder: false },
+                        ticks: { color: getCSSVar('--text-secondary') || '#8888aa', font: { size: 11 } },
                     },
                     y: {
-                        grid: { color: 'rgba(42, 42, 64, 0.3)', drawBorder: false },
+                        grid: { color: getCSSVar('--border-color') || 'rgba(42, 42, 64, 0.3)', drawBorder: false },
                         ticks: {
-                            color: '#8888aa',
+                            color: getCSSVar('--text-secondary') || '#8888aa',
                             font: { size: 11 },
                             callback: function(value) { return value + 'm'; }
                         },
@@ -600,16 +604,15 @@
                         <div class="panel-video-title"></div>
                         <div class="panel-video-id"></div>
                     </div>
-                    <button class="btn-youtube-action" title="Open on YouTube to Like / Comment">
-                        <i class="fab fa-youtube"></i>
-                        <span>Like / Comment</span>
-                    </button>
                 </div>
             </div>
             <div class="panel-footer">
                 <div class="panel-footer-left">
                     <span class="panel-timer"><i class="fas fa-stopwatch"></i> 00:00:00</span>
-                    <span class="panel-window-status">No video loaded</span>
+                    <button class="btn-youtube-action hidden" title="Open on YouTube to Like / Comment">
+                        <i class="fab fa-youtube"></i>
+                        <span>Like / Comment</span>
+                    </button>
                 </div>
                 <div class="panel-footer-center">
                     <div class="panel-volume-control">
@@ -642,7 +645,7 @@
             accountBadgeName: panelEl.querySelector('.panel-account-badge-name'),
             loginBtnCard: panelEl.querySelector('.panel-btn-login-card'),
             urlInput: panelEl.querySelector('.panel-url-input'),
-            ytActionBtn: panelEl.querySelector('.btn-youtube-action'),
+            ytActionBtn: panelEl.querySelector('.panel-footer .btn-youtube-action'),
             accountInput: panelEl.querySelector('.panel-account-input'),
             statusDot: panelEl.querySelector('.status-dot'),
             timerEl: panelEl.querySelector('.panel-timer'),
@@ -737,7 +740,7 @@
             if (panelData.accountInput) panelData.accountInput.style.display = '';
             panelData.statusDot.classList.remove('online');
             panelData.statusDot.classList.add('offline');
-            panelData.windowStatusEl.textContent = 'Sign in required';
+            if (panelData.windowStatusEl) panelData.windowStatusEl.textContent = 'Sign in required';
             panelData.isActive = false;
 
         } else if (step === 'waiting') {
@@ -746,7 +749,7 @@
                 const waitingEl = panelData.loginCardEl.querySelector('.login-card-waiting');
                 if (waitingEl) waitingEl.classList.remove('hidden');
             }
-            panelData.windowStatusEl.textContent = 'Waiting for sign-in...';
+            if (panelData.windowStatusEl) panelData.windowStatusEl.textContent = 'Waiting for sign-in...';
 
         } else if (step === 'ready') {
             if (panelData.readyEl) {
@@ -758,19 +761,23 @@
             }
             // Show account badge, hide editable input
             updateAccountBadge(panelData, true);
+            // Hide Like/Comment button when no video is playing
+            if (panelData.ytActionBtn) panelData.ytActionBtn.classList.add('hidden');
             panelData.statusDot.classList.add('online');
             panelData.statusDot.classList.remove('offline');
             panelData.isActive = true;
-            panelData.windowStatusEl.textContent = 'Signed in. Ready to watch.';
+            if (panelData.windowStatusEl) panelData.windowStatusEl.textContent = 'Signed in. Ready to watch.';
             // Update Quick Launch status
             renderQuickLaunch();
 
         } else if (step === 'playing') {
             if (panelData.iframeEl) panelData.iframeEl.classList.add('active');
             if (panelData.videoInfoEl) panelData.videoInfoEl.classList.remove('hidden');
+            // Show Like/Comment button
+            if (panelData.ytActionBtn) panelData.ytActionBtn.classList.remove('hidden');
             // Ensure account badge is shown
             updateAccountBadge(panelData, true);
-            panelData.windowStatusEl.textContent = 'Video playing in panel';
+            if (panelData.windowStatusEl) panelData.windowStatusEl.textContent = 'Video playing in panel';
             panelData.statusDot.classList.add('online');
             panelData.statusDot.classList.remove('offline');
             panelData.isActive = true;
@@ -832,6 +839,8 @@
             panelData.ytWindow.close();
         }
 
+        // Hide Like/Comment button
+        if (panelData.ytActionBtn) panelData.ytActionBtn.classList.add('hidden');
         // Reset account badge
         updateAccountBadge(panelData, false);
 
@@ -1018,7 +1027,7 @@
         panelData.statusDot.classList.toggle('online', isActive);
         panelData.statusDot.classList.toggle('offline', !isActive);
         if (!isActive && !panelData.hasVideo) {
-            panelData.windowStatusEl.textContent = 'No video loaded';
+            if (panelData.windowStatusEl) panelData.windowStatusEl.textContent = 'No video loaded';
         }
         updateStats();
     }
@@ -1147,7 +1156,7 @@
                 p.hasVideo = false;
                 // Go back to ready state (logged in but no video)
                 setLoginStep(p, 'ready');
-                p.windowStatusEl.textContent = 'Video paused';
+                if (p.windowStatusEl) p.windowStatusEl.textContent = 'Video paused';
                 // Stop the timer
                 if (p.timerInterval) {
                     clearInterval(p.timerInterval);
@@ -1613,10 +1622,10 @@
     function updateStats() {
         const count = state.panels.length;
         const active = state.panels.filter((p) => p.isActive).length;
-        panelCountEl.textContent = count;
-        activeCountEl.textContent = active;
-        totalWatchTimeEl.textContent = formatTime(state.totalWatchSeconds);
-        emptyState.classList.toggle('hidden', count > 0);
+        if (panelCountEl) panelCountEl.textContent = count;
+        if (activeCountEl) activeCountEl.textContent = active;
+        if (totalWatchTimeEl) totalWatchTimeEl.textContent = formatTime(state.totalWatchSeconds);
+        if (emptyState) emptyState.classList.toggle('hidden', count > 0);
 
         // Update stats modal if open
         const statTotalPanels = $('#statTotalPanels');
@@ -1670,6 +1679,36 @@
                 </div>
             `;
         }).join('');
+    }
+
+    // ===== Theme Toggle =====
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const icon = $('#btnThemeToggle i');
+        if (icon) {
+            icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        try {
+            localStorage.setItem('ytWatchProTheme', theme);
+        } catch (e) {}
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'light' ? 'Light mode enabled' : 'Dark mode enabled', 'info');
+    }
+
+    function initTheme() {
+        let theme = null;
+        try {
+            theme = localStorage.getItem('ytWatchProTheme');
+        } catch (e) {}
+        if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        applyTheme(theme);
     }
 
     // ===== Initialize =====
@@ -1856,6 +1895,12 @@
         updateStats();
         renderHistory();
         renderAccountProfiles();
+
+        // Initialize theme
+        initTheme();
+
+        // Theme toggle button
+        $('#btnThemeToggle').addEventListener('click', toggleTheme);
 
         // Initial render of Quick Launch
         renderQuickLaunch();
