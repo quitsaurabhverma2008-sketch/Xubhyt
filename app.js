@@ -109,6 +109,7 @@
         });
         state.panels = [];
         updateStats();
+        renderQuickLaunch();
         showToast('All data cleared', 'success');
     }
 
@@ -704,6 +705,7 @@
         saveState();
         showToast(`Panel #${id} created`, 'success');
         renderAccountProfiles();
+        renderQuickLaunch();
         return panelData;
     }
 
@@ -760,6 +762,8 @@
             panelData.statusDot.classList.remove('offline');
             panelData.isActive = true;
             panelData.windowStatusEl.textContent = 'Signed in. Ready to watch.';
+            // Update Quick Launch status
+            renderQuickLaunch();
 
         } else if (step === 'playing') {
             if (panelData.iframeEl) panelData.iframeEl.classList.add('active');
@@ -837,6 +841,7 @@
         updateStats();
         saveState();
         renderAccountProfiles();
+        renderQuickLaunch();
         showToast(`Panel #${id} closed`, 'info');
     }
 
@@ -1196,6 +1201,110 @@
             }
         });
         showToast(state.allMuted ? 'All panels muted' : 'All panels unmuted', 'info');
+    }
+
+    // ===== Quick Launch =====
+    function renderQuickLaunch() {
+        const body = $('#qlBody');
+        if (!body) return;
+
+        const btn = $('#quickLaunchBtn');
+        if (!btn) return;
+
+        if (state.panels.length === 0) {
+            btn.classList.add('hidden');
+            body.innerHTML = `<div class="ql-empty">
+                <i class="fas fa-layer-group"></i>
+                <p>No panels available. Add panels first and sign in with Gmail.</p>
+            </div>`;
+            return;
+        }
+
+        // Show the floating button
+        btn.classList.remove('hidden');
+
+        body.innerHTML = state.panels.map(p => {
+            const accountName = (p.accountField && p.accountField.value.trim()) || (p.accountInput && p.accountInput.value.trim()) || '';
+            const isLoggedIn = p.loginStep === 'ready' || p.loginStep === 'playing';
+            const statusText = isLoggedIn ? 'Signed in' : 'Login needed';
+            const statusClass = isLoggedIn ? 'ready' : '';
+            const panelNum = `Panel #${p.id}`;
+            return `<div class="ql-row" data-panel-id="${p.id}">
+                <div class="ql-row-info">
+                    <div class="ql-row-panel-num">${panelNum}</div>
+                    <div class="ql-row-account ${accountName ? '' : 'no-login'}">
+                        ${accountName ? `<i class="fas fa-check-circle"></i> ${escapeHtml(accountName)}` : '<i class="fas fa-user-circle"></i> Not logged in'}
+                    </div>
+                </div>
+                <input type="text" class="ql-row-input" placeholder="Paste YouTube URL..." value="${p.currentUrl ? escapeHtml(p.currentUrl) : ''}">
+                <div class="ql-row-status ${statusClass}">${statusText}</div>
+            </div>`;
+        }).join('');
+
+        // Add keydown listeners for Enter key in URL inputs
+        body.querySelectorAll('.ql-row-input').forEach((input, idx) => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    quickLaunchStartAll();
+                }
+            });
+        });
+    }
+
+    function toggleQuickLaunch() {
+        const overlay = $('#quickLaunchOverlay');
+        if (!overlay) return;
+
+        const isActive = overlay.classList.contains('active');
+        overlay.classList.toggle('active', !isActive);
+
+        if (!isActive) {
+            renderQuickLaunch();
+        }
+    }
+
+    function quickLaunchStartAll() {
+        const body = $('#qlBody');
+        if (!body) return;
+
+        const rows = body.querySelectorAll('.ql-row');
+        let startedCount = 0;
+        let errorCount = 0;
+
+        rows.forEach(row => {
+            const panelId = parseInt(row.dataset.panelId);
+            const input = row.querySelector('.ql-row-input');
+            const url = input ? input.value.trim() : '';
+
+            if (!url) {
+                errorCount++;
+                if (input) {
+                    input.style.borderColor = 'rgba(255, 0, 51, 0.5)';
+                    setTimeout(() => { input.style.borderColor = ''; }, 1500);
+                }
+                return;
+            }
+
+            const panel = state.panels.find(p => p.id === panelId);
+            if (panel) {
+                // Sync URL to panel's input
+                panel.urlInput.value = url;
+                // Navigate to the video
+                navigatePanel(panel, url);
+                startedCount++;
+            }
+        });
+
+        if (startedCount > 0) {
+            showToast(`Started ${startedCount} video(s) across panels!`, 'success');
+            // Close the quick launch panel
+            const overlay = $('#quickLaunchOverlay');
+            if (overlay) overlay.classList.remove('active');
+        } else if (errorCount > 0) {
+            showToast('Please enter YouTube URLs in the empty fields (highlighted in red)', 'error');
+        } else {
+            showToast('No panels to start', 'error');
+        }
     }
 
     function toggleGrid() {
@@ -1631,6 +1740,21 @@
         $('#btnMuteAll').addEventListener('click', toggleMuteAll);
         $('#fabAdd').addEventListener('click', () => createPanel());
 
+        // Quick Launch bindings
+        $('#quickLaunchBtn').addEventListener('click', toggleQuickLaunch);
+        $('#qlClose').addEventListener('click', toggleQuickLaunch);
+        $('#qlBtnStart').addEventListener('click', quickLaunchStartAll);
+        
+        // Quick Launch overlay - close on click outside
+        const qlOverlay = $('#quickLaunchOverlay');
+        if (qlOverlay) {
+            qlOverlay.addEventListener('click', (e) => {
+                if (e.target === qlOverlay) {
+                    qlOverlay.classList.remove('active');
+                }
+            });
+        }
+
         // Global URL input enter
         globalVideoUrl.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') setAllVideos();
@@ -1732,6 +1856,9 @@
         updateStats();
         renderHistory();
         renderAccountProfiles();
+
+        // Initial render of Quick Launch
+        renderQuickLaunch();
 
         if (savedPanels.length > 0) {
             showToast(`Restored ${savedPanels.length} panel(s)`, 'info');

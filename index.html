@@ -168,6 +168,38 @@
         <i class="fas fa-plus"></i>
     </button>
 
+    <!-- Quick Launch Floating Button -->
+    <button class="quick-launch-btn hidden" id="quickLaunchBtn" title="Quick Launch - Set URLs for all panels">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+    <!-- Quick Launch Side Panel -->
+    <div class="quick-launch-overlay" id="quickLaunchOverlay">
+        <div class="quick-launch-panel" id="quickLaunchPanel">
+            <div class="ql-header">
+                <div class="ql-header-left">
+                    <i class="fas fa-rocket"></i>
+                    <span>Quick Launch</span>
+                </div>
+                <button class="ql-close" id="qlClose" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ql-body" id="qlBody">
+                <div class="ql-empty">
+                    <i class="fas fa-layer-group"></i>
+                    <p>No panels available. Add panels first and sign in with Gmail.</p>
+                </div>
+            </div>
+            <div class="ql-footer">
+                <button class="btn btn-glow btn-lg ql-btn-start" id="qlBtnStart">
+                    <i class="fas fa-play"></i> Start All
+                </button>
+                <p class="ql-hint">Enter YouTube URLs above and click <strong>Start All</strong></p>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 

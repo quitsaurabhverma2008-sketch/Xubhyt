@@ -2014,6 +2014,254 @@ body {
     }
 }
 
+/* ===== Quick Launch Floating Button & Side Panel ===== */
+.quick-launch-btn {
+    position: fixed;
+    right: 0;
+    top: 80px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    background: linear-gradient(135deg, #ff4500, var(--accent-red));
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 500;
+    box-shadow: -4px 0 20px rgba(255, 69, 0, 0.35);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: qlPulse 2.5s ease-in-out infinite;
+}
+
+.quick-launch-btn:hover {
+    width: 50px;
+    box-shadow: -6px 0 30px rgba(255, 69, 0, 0.5);
+}
+
+.quick-launch-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(10px);
+}
+
+@keyframes qlPulse {
+    0%, 100% { box-shadow: -4px 0 20px rgba(255, 69, 0, 0.35); }
+    50% { box-shadow: -4px 0 30px rgba(255, 69, 0, 0.55); }
+}
+
+.quick-launch-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.quick-launch-overlay.active {
+    display: flex;
+}
+
+.quick-launch-panel {
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    background: var(--bg-card);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    animation: qlSlideIn 0.3s ease;
+    box-shadow: -10px 0 60px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes qlSlideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.ql-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.ql-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.ql-header-left i {
+    font-size: 18px;
+    color: #ff4500;
+}
+
+.ql-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.ql-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.ql-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+.ql-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-muted);
+    gap: 12px;
+}
+
+.ql-empty i {
+    font-size: 40px;
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.ql-empty p {
+    font-size: 13px;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+.ql-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    transition: all var(--transition-fast);
+}
+
+.ql-row:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.ql-row-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 100px;
+    flex-shrink: 0;
+}
+
+.ql-row-panel-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ql-row-account {
+    font-size: 11px;
+    color: var(--accent-green);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ql-row-account i {
+    font-size: 10px;
+}
+
+.ql-row-account.no-login {
+    color: var(--text-muted);
+}
+
+.ql-row-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 12px;
+    outline: none;
+    min-width: 0;
+    transition: border-color var(--transition-fast);
+}
+
+.ql-row-input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(68, 136, 255, 0.15);
+}
+
+.ql-row-input::placeholder {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.ql-row-status {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.ql-row-status.ready {
+    color: var(--accent-green);
+}
+
+.ql-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.ql-btn-start {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.ql-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.ql-hint strong {
+    color: var(--accent-blue);
+}
+
 /* ===== Loading Spinner ===== */
 .spinner {
     width: 24px;
