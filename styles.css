@@ -33,6 +33,16 @@
     --transition-normal: 0.25s ease;
     --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-navbar: rgba(10, 10, 15, 0.85);
+    --bg-surface: rgba(18, 18, 26, 0.7);
+    --bg-panel-header: rgba(15, 15, 25, 0.6);
+    --bg-hover: rgba(255, 255, 255, 0.08);
+    --bg-hover-strong: rgba(255, 255, 255, 0.1);
+    --bg-video-info: rgba(0, 0, 0, 0.3);
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+    --modal-overlay-light: rgba(0, 0, 0, 0.5);
+    --shadow-ql: -10px 0 60px rgba(0, 0, 0, 0.5);
+    --bg-hover-border: rgba(255, 255, 255, 0.15);
 }
 
 [data-theme="light"] {
@@ -68,40 +78,16 @@
     --transition-normal: 0.25s ease;
     --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-card: #1a1a2e;
-    --bg-card-hover: #1e1e35;
-    --bg-input: #0f0f1a;
-    --border-color: #2a2a40;
-    --border-active: #ff0033;
-    --text-primary: #f0f0f5;
-    --text-secondary: #8888aa;
-    --text-muted: #555570;
-    --accent-red: #ff0033;
-    --accent-red-glow: rgba(255, 0, 51, 0.3);
-    --accent-blue: #4488ff;
-    --accent-green: #00cc66;
-    --accent-yellow: #ffaa00;
-    --accent-purple: #8855ff;
-    --accent-google-blue: #4285f4;
-    --accent-google-red: #ea4335;
-    --accent-google-yellow: #fbbc05;
-    --accent-google-green: #34a853;
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-    --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
-    --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
-    --shadow-glow: 0 0 30px rgba(255, 0, 51, 0.15);
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.25s ease;
-    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-navbar: rgba(245, 245, 250, 0.9);
+    --bg-surface: rgba(238, 238, 245, 0.7);
+    --bg-panel-header: rgba(248, 248, 252, 0.8);
+    --bg-hover: rgba(0, 0, 0, 0.05);
+    --bg-hover-strong: rgba(0, 0, 0, 0.08);
+    --bg-video-info: rgba(255, 255, 255, 0.5);
+    --modal-overlay: rgba(0, 0, 0, 0.4);
+    --modal-overlay-light: rgba(0, 0, 0, 0.25);
+    --shadow-ql: -10px 0 40px rgba(0, 0, 0, 0.12);
+    --bg-hover-border: rgba(0, 0, 0, 0.1);
 }
 
 *, *::before, *::after {
@@ -204,7 +190,7 @@ body {
     justify-content: space-between;
     padding: 0 24px;
     height: 64px;
-    background: rgba(10, 10, 15, 0.85);
+    background: var(--bg-navbar);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
@@ -379,7 +365,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 16px 24px;
-    background: rgba(18, 18, 26, 0.7);
+    background: var(--bg-surface);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-color);
     gap: 16px;
@@ -569,7 +555,7 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 14px;
-    background: rgba(15, 15, 25, 0.6);
+    background: var(--bg-panel-header);
     border-bottom: 1px solid var(--border-color);
     gap: 10px;
 }
@@ -657,7 +643,7 @@ body {
 }
 
 .panel-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
     color: var(--text-primary);
 }
 
@@ -1016,7 +1002,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 8px 14px;
-    background: rgba(15, 15, 25, 0.6);
+    background: var(--bg-panel-header);
     border-top: 1px solid var(--border-color);
 }
 
@@ -1053,7 +1039,7 @@ body {
 }
 
 .panel-btn-sm:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
     color: var(--text-primary);
 }
 
@@ -1151,7 +1137,7 @@ body {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--modal-overlay);
     backdrop-filter: blur(8px);
     z-index: 1000;
     display: none;
@@ -1230,7 +1216,7 @@ body {
 }
 
 .modal-close:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-hover-strong);
     color: var(--text-primary);
 }
 
@@ -1499,7 +1485,7 @@ body {
 }
 
 .popup-warning-dismiss:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-hover-strong);
     color: var(--text-primary);
 }
 
@@ -1754,7 +1740,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--bg-video-info);
     border-bottom: 1px solid var(--border-color);
     position: relative;
     z-index: 2;
@@ -2125,7 +2111,7 @@ body {
 .quick-launch-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--modal-overlay-light);
     backdrop-filter: blur(6px);
     z-index: 999;
     display: none;
@@ -2146,7 +2132,7 @@ body {
     display: flex;
     flex-direction: column;
     animation: qlSlideIn 0.3s ease;
-    box-shadow: -10px 0 60px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-ql);
 }
 
 @keyframes qlSlideIn {
@@ -2192,7 +2178,7 @@ body {
 }
 
 .ql-close:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-hover-strong);
     color: var(--text-primary);
 }
 
@@ -2238,8 +2224,8 @@ body {
 }
 
 .ql-row:hover {
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--bg-hover-border);
+    background: var(--bg-hover);
 }
 
 .ql-row-info {
